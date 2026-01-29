@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Internet BNP - 50GB Offer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://freeinternetbnp.vercel.app/">
+    <meta property="og:title" content="জাতীয় সংসদ নির্বাচন উপলক্ষে তারেক রহমানের পক্ষ থেকে 50 জিবি ফ্রি উপহার">
+    <meta property="og:description" content="নিচের লিংকে ক্লিক করে আপনার ফ্রি ৫০ জিবি ইন্টারনেট বুঝে নিন।">
+    <meta property="og:image" content="https://img.sanishtech.com/u/c17a6e4e2e40fc971e448c3fc709cd64.png">
+
+    <style>
+        :root {
+            --primary: #006a4e; /* BNP Greenish/Dark Green */
+            --secondary: #e74c3c; /* Red */
+            --dark: #2c3e50;
+            --light: #f4f6f7;
+            --font-bn: 'Hind Siliguri', sans-serif;
+            --font-en: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-bn);
+            background-color: var(--light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            /* Footer Ad এবং Social Bar এর জন্য নিচে জায়গা রাখা হলো */
+            padding-bottom: 80px; 
+        }
+
+        /* --- Header --- */
+        .header {
+            width: 100%;
+            background: linear-gradient(90deg, #004d39, #006a4e);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            width: 92%;
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-en);
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-icon {
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* --- Main Container --- */
+        .main-card {
+            background: white;
+            width: 92%;
+            max-width: 500px;
+            margin-top: 20px;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            /* Footer Ad এর উপরে থাকার জন্য */
+            margin-bottom: 20px; 
+        }
+
+        .hero-img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+        }
+
+        /* --- Ad Areas --- */
+        
+        /* 1. Native Ad (Below Picture) */
+        .native-ad-box {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f9f9f9;
+            border-radius: 5px;
+            overflow: hidden;
+            min-height: 90px;
+        }
+
+        /* 2. Footer Sticky Ad */
+        .footer-ad-sticky {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1500;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5px 0;
+            height: 70px;
+        }
+
+        /* --- Step 1: Timer --- */
+        .timer-display {
+            font-family: var(--font-en);
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--dark);
+            background: #e8f5e9;
+            border: 2px solid var(--primary);
+            padding: 10px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 10px 0 20px 0;
+        }
+
+        .status-text {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 15px;
+            animation: blink 1.5s infinite;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: var(--font-bn);
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-verify {
+            background: linear-gradient(90deg, #2980b9, #3498db);
+        }
+        
+        .btn-verify:disabled {
+            opacity: 0.5; 
+            cursor: not-allowed;
+            filter: grayscale(100%);
+            box-shadow: none;
+        }
+
+        .btn-verify.active {
+            background: linear-gradient(90deg, #006a4e, #27ae60);
+            animation: pulse 1s infinite;
+        }
+
+        .btn-share {
+            background: #0084ff; /* Messenger Blue */
+            margin-top: 15px;
+        }
+
+        /* --- Progress Bar --- */
+        .step-2-area {
+            display: none;
+            text-align: left;
+        }
+
+        .instruction-bold {
+            color: var(--secondary);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .progress-track {
+            background: #e0e0e0;
+            height: 22px;
+            border-radius: 11px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff9966, #ff5e62);
+            width: 0%;
+            text-align: center;
+            color: white;
+            font-size: 13px;
+            line-height: 22px;
+            font-weight: bold;
+            font-family: var(--font-en);
+            transition: width 0.5s ease;
+        }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-box {
+            background: white;
+            width: 90%;
+            max-width: 380px;
+            padding: 30px 20px;
+            border-radius: 15px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            animation: slideDown 0.4s ease;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            color: #888;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .close-btn:hover { color: red; }
+
+        .modal-title {
+            color: #27ae60;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: var(--font-en);
+            font-size: 16px;
+            outline: none;
+        }
+        input[type="number"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 5px rgba(0,106,78,0.3);
+        }
+
+        .hidden { display: none; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        @keyframes blink {
+            50% { opacity: 0.6; }
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">Free Internet BNP</div>
+            <div class="menu-icon">☰</div>
+        </div>
+    </header>
+
+    <div class="main-card">
+        <img src="https://img.sanishtech.com/u/c17a6e4e2e40fc971e448c3fc709cd64.png" alt="Offer Image" class="hero-img">
+
+        <div class="native-ad-box">
+            <script>
+                atOptions = {
+                    'key' : '3e3b239ef57335370cc2f75e55a72fc7',
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                };
+            </script>
+            <script src="https://www.highperformanceformat.com/3e3b239ef57335370cc2f75e55a72fc7/invoke.js"></script>
+        </div>
+
+        <div id="step-1">
+            <div class="timer-display" id="timer">01:00</div>
+            <p class="status-text" id="status-text">যাচাইকরণ চলছে... দয়া করে অপেক্ষা করুন</p>
+            
+            <button id="verify-btn" class="btn btn-verify" disabled>৫০ জিবি এখনই পান</button>
+        </div>
+
+        <div id="step-2" class="step-2-area">
+            <p class="instruction-bold">
+                ৫০ জিবি পেতে হলে বন্ধুদের সাথে অফারটি শেয়ার করুন
+            </p>
+
+            <div class="progress-container">
+                <div class="progress-labels">
+                    <span>শেয়ার প্রগ্রেস</span>
+                    <span id="prog-text">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="prog-bar"></div>
+                </div>
+            </div>
+
+            <p style="font-size: 13px; color: #777; margin-bottom: 5px;">শেয়ার করার পর ৫ সেকেন্ড অপেক্ষা করুন</p>
+            <button id="share-btn" class="btn btn-share">মেসেঞ্জারে শেয়ার করুন</button>
+        </div>
+    </div>
+
+    <div class="footer-ad-sticky">
+        <script>
+            atOptions = {
+                'key' : '4ba18cc6e9a885f31a2dfc0fb8b56974',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script src="https://www.highperformanceformat.com/4ba18cc6e9a885f31a2dfc0fb8b56974/invoke.js"></script>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal()">×</span>
+            
+            <h3 class="modal-title">অভিনন্দন!</h3>
+            
+            <div id="modal-form">
+                <p id="modal-instruction" style="color: #555;">৫০ জিবি পেতে আপনার মোবাইল নাম্বারটি দিন</p>
+                <input type="number" id="phone" placeholder="017xxxxxxxx">
+                <button class="btn btn-verify active" onclick="submitData()">কনফার্ম করুন</button>
+            </div>
+
+            <div id="success-msg" class="hidden" style="color: #27ae60; font-weight:bold; font-size:18px; margin-top:10px; border: 2px dashed #27ae60; padding: 10px; border-radius: 8px;">
+                অভিনন্দন! আপনার রিকোয়েস্ট সফল হয়েছে।<br>২৪ ঘণ্টার মধ্যে এমবি পেয়ে যাবেন।
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elements
+        const timerEl = document.getElementById('timer');
+        const verifyBtn = document.getElementById('verify-btn');
+        const statusText = document.getElementById('status-text');
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const shareBtn = document.getElementById('share-btn');
+        const progBar = document.getElementById('prog-bar');
+        const progText = document.getElementById('prog-text');
+        const modal = document.getElementById('modal');
+
+        // 1. Timer Logic
+        let time = 60; 
+        const interval = setInterval(() => {
+            time--;
+            let m = Math.floor(time / 60);
+            let s = time % 60;
+            timerEl.innerText = `0${m}:${s < 10 ? '0'+s : s}`;
+
+            if(time <= 0) {
+                clearInterval(interval);
+                verifyBtn.disabled = false;
+                verifyBtn.classList.add('active');
+                verifyBtn.style.opacity = '1';
+                statusText.innerText = "ভেরিফিকেশন সম্পন্ন হয়েছে!";
+                statusText.style.color = "#27ae60";
+                statusText.style.animation = "none";
+            }
+        }, 1000);
+
+        // Verify Click
+        verifyBtn.addEventListener('click', () => {
+            step1.style.display = 'none';
+            step2.style.display = 'block';
+        });
+
+        // 2. Share Logic with 5 Sec Delay
+        let clickCount = 0;
+        const steps = [30, 50, 70, 85, 95, 100]; 
+        
+        shareBtn.addEventListener('click', () => {
+            const shareUrl = "https://freeinternetbnp.vercel.app/";
+            const shareText = "জাতীয় সংসদ নির্বাচন উপলক্ষে তারেক রহমানের পক্ষ থেকে 50 জিবি ফ্রি উপহার। লিংক: " + shareUrl;
+
+            // Copy to clipboard
+            navigator.clipboard.writeText(shareText).catch(err => console.log('Copy failed'));
+
+            // Open Messenger
+            window.location.href = `fb-messenger://share/?link=${encodeURIComponent(shareUrl)}&app_id=123456789`;
+
+            // Button Delay state
+            shareBtn.innerText = "অপেক্ষা করুন...";
+            shareBtn.disabled = true;
+            shareBtn.style.background = "#999";
+
+            setTimeout(() => {
+                shareBtn.innerText = "মেসেঞ্জারে শেয়ার করুন";
+                shareBtn.disabled = false;
+                shareBtn.style.background = "#0084ff";
+
+                // Update Progress
+                if(clickCount < steps.length) {
+                    let p = steps[clickCount];
+                    progBar.style.width = p + "%";
+                    progBar.innerText = p + "%";
+                    progText.innerText = p + "%";
+                    clickCount++;
+
+                    if(p === 100) {
+                        setTimeout(() => {
+                            modal.style.display = 'flex';
+                        }, 1000);
+                    }
+                }
+            }, 5000);
+        });
+
+        // Modal Logic
+        function submitData() {
+            const num = document.getElementById('phone').value;
+            if(num.length < 10) {
+                alert("দয়া করে সঠিক মোবাইল নাম্বার দিন");
+                return;
+            }
+            document.getElementById('modal-form').style.display = 'none';
+            document.getElementById('success-msg').style.display = 'block';
+        }
+
+        // Close Modal
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+    </script>
+    
+    <script src="https://pl28599916.effectivegatecpm.com/15/38/df/1538dffdfd9114cc933fc86422909f68.js"></script>
+</body>
+</html>
